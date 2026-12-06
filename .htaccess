@@ -1,0 +1,16 @@
+<FilesMatch "^restaurant\.sqlite(?:-(?:wal|shm))?$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:\.pixeldine-data|\.git|\.agents|\.codex|\.aws|tests)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:README\.md|router\.php|\.gitignore)$ - [F,L,NC]
+    RewriteCond %{HTTP_HOST} ^www\.webypixels\.online$ [NC]
+    RewriteRule ^ https://webypixels.online%{REQUEST_URI} [R=301,L]
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?webypixels\.online$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://webypixels.online%{REQUEST_URI} [R=301,L]
+</IfModule>
